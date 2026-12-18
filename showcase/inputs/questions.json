@@ -1,0 +1,5 @@
+{
+  "description": "Aspose.Cells for Java showcase questions. Pending: the team question list. Each case has query_id, group and question, and may list expected_outputs (file extensions the runtime check requires) and required_calls ([{\"pattern\": regex, \"label\": text}]).",
+  "groups": {},
+  "cases": []
+}

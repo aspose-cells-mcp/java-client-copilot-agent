@@ -1,0 +1,25 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/*.local.json
+# Generated files
+.DS_Store
+__pycache__/
+*.pyc
+target/
+*.class
+benchmarks/
+
+# Isolated per-answer compilation projects
+examples/.scratch/
+
+# Generated runs; retain only the selected published reports
+showcase/runs/*
+!showcase/runs/published-01/
+showcase/runs/published-01/*
+!showcase/runs/published-01/showcase.md
+!showcase/runs/published-01/metrics.md
+!showcase/runs/published-01/runtime-check.md

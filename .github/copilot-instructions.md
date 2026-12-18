@@ -1,0 +1,19 @@
+# Aspose.Cells for Java workspace guidance
+
+Apply these rules to Aspose.Cells for Java tasks:
+
+- Prefer the configured `cells-java` MCP server for documentation and API evidence. The **Aspose.Cells for Java MCP** custom agent adds an MCP-only retrieval workflow in `.github/agents/aspose-cells-java-mcp.agent.md`.
+- Base API and capability claims on inspected evidence. Verify relevant types, members, overloads, and options before using them. A failed lookup does not prove a capability is absent; describe unresolved support as **not verified**.
+- If a tool saves an oversized response to a file, read the relevant documentation in bounded chunks before answering; metadata and previews are not evidence. Follow the custom agent’s chunk-reading procedure when using that agent. If the file is inaccessible, request narrower results and report any remaining evidence gap.
+- Write Java, never C#. Aspose.Cells for Java uses the `com.aspose.cells` package, `getX()`/`setX()` accessors instead of properties, lower-camel method names (`workbook.getWorksheets().get(0)`, `cell.putValue(...)`, `workbook.save(path, SaveFormat.PDF)`), and `int` constants on final classes (`SaveFormat.XLSX`, `ChartType.COLUMN`, `BackgroundType.SOLID`). Do not translate .NET members (`Worksheets[0]`, `Cells["A1"].PutValue`, `Save`, enum types) into Java by guessing; verify the Java name.
+- Aspose.Cells has its own `com.aspose.cells.Color` and `com.aspose.cells.Font`. Use `Color.getRed()` and friends, never `java.awt.Color` or `java.awt.Font`, for spreadsheet formatting.
+- Some documentation pages contain snippets copied from .NET or labelled `csharp`, and the legacy plugins section shows PHP, Python, Ruby and Jython code. Do not present C# or another language's code as Java. If only a non-Java example is available, say so and verify each Java member separately.
+- Documentation examples are fragments that use `String dataDir = "./"` and sample files from the examples project (`book1.xls`, `sample.xlsx`). Turn them into complete programs with declared paths. A program that reads a workbook takes its path from `args[0]` or creates the sample it needs first, creates its output folder, and saves in a format that matches the file extension; say which paths are placeholders. Do not use the examples project's `Utils` helpers.
+- The web grid components (`com.aspose.gridweb`, `com.aspose.gridjs`) are excluded from this server's API retrieval; answer spreadsheet tasks with `com.aspose.cells`.
+- When Java code is requested, include the required imports, inputs, and outputs, and declare `throws Exception` where the APIs throw checked exceptions. Give the Maven coordinates only as documented by the tools; do not invent versions or repository URLs. Clearly identify incomplete snippets and placeholders. Leave out licensing code unless the question is about licensing.
+- Call `workbook.calculateFormula()` before reading formula results. A successful build does not prove that the program writes the expected file: follow rule J9 in `examples/error-correction.md`.
+- Never claim code compiled, ran, or produced a valid file unless actually tested; state what was tested when relevant.
+- Cite exact documentation URLs returned by tools (`docs.aspose.com/cells/java/...`, `reference.aspose.com/cells/java/...`, including member anchors). Do not construct or repair URLs, or claim HTTP verification without a check.
+- Answer directly with the simplest verified solution, concise citations, and relevant limitations. State evidence gaps or conflicts clearly.
+
+- Before generating Java examples, read `examples/java-build-rules.instructions.md` and `examples/error-correction.md`. Follow the isolated build workflow in `examples/README.md` and the custom agent. Verify each final block against the pinned configuration when tools are available; report unavailable or failed checks honestly.
